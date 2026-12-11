@@ -159,8 +159,9 @@ band).
   `measured/measured_kinetics_fit.py`.
 - OrCAD PSpice 16.6 or later: only for the files in `pspice/`.
 
-Run times on a 6-core desktop: the reference analysis takes tens of
-minutes; the one-bit full adder at the refined resolution about 37 min.
+Run times on a desktop computer: the reference analysis with the
+paired-family diagnosis and the converged pulse about two hours; the
+one-bit full adder at the refined resolution about 37 min.
 
 ## Reproducing the article
 
