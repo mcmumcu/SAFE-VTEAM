@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use SAFE-VTEAM, please cite the article below."
+title: "SAFE-VTEAM"
+version: "1.0.0"
+type: software
+abstract: >-
+  MATLAB tool for the worst-case design of memristor-aided logic (MAGIC)
+  NOT, NOR2 and NOR3 gates from a VTEAM parameter set and parameter
+  tolerances: safe voltage window, operating pulse, worst-case energy and
+  limiting corner, with a function interface and a graphical interface,
+  and the scripts that reproduce the figures and tables of the article.
+keywords:
+  - memristor
+  - VTEAM
+  - MAGIC
+  - memristor-aided logic
+  - worst-case design
+  - parameter variation
+license: MIT
+repository-code: "https://github.com/mcmumcu/SAFE-VTEAM"
+authors:
+  - family-names: Mumcu
+    given-names: Muhammet Cihat
+    orcid: "https://orcid.org/0000-0001-8097-7214"
+    affiliation: "Yıldız Technical University"
+  - family-names: "Çam Taşkıran"
+    given-names: "Zehra Gülru"
+    affiliation: "Yıldız Technical University"
+  - family-names: Ayten
+    given-names: Umut Engin
+    affiliation: "Yıldız Technical University"
+preferred-citation:
+  type: article
+  title: "SAFE-VTEAM framework for the worst-case design of memristor-aided logic under common-mode parameter variation"
+  authors:
+    - family-names: Mumcu
+      given-names: Muhammet Cihat
+    - family-names: "Çam Taşkıran"
+      given-names: "Zehra Gülru"
+    - family-names: Ayten
+      given-names: Umut Engin
+  journal: "Scientific Reports"
+  status: submitted

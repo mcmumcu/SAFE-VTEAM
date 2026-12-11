@@ -1,0 +1,27 @@
+NOR2: comparison, full; output 0.1%, input 1%; dtMax 0.5 ps
+Bands referenced to: endpoint; operand start: bandEdge
+Failure codes: 0 valid, 1 timeout, 2 input, 3 hold output, 4 switch output
+
+REFERENCE 1.280 V (energies use each family pulse):
+family                 Tstar_ns      Tnom_ns       E00_fJ     E01/10_fJ       E11_fJ code
+ron_roff                 0.43578583   0.40307897     6.75150    44.69378    22.26374 0
+  Valid sampled runs: [0.79, 1.81] V; failures [1..4]=9 14 0 0
+von_voff                 1.80005272   0.40307897    19.54955   198.36012    71.97511 0
+  Valid sampled runs: [1.01, 1.42] V; failures [1..4]=31 53 0 0
+kon_koff                 0.57544731   0.40307897     6.24967    44.82774    22.34302 0
+  Valid sampled runs: [0.81, 1.77] V; failures [1..4]=11 18 0 0
+alphaon_alphaoff         1.54980080   0.40307897    16.83168    71.77687    51.27258 0
+  Valid sampled runs: [0.82, 1.63] V; failures [1..4]=12 32 0 0
+No joint/family ratio is inferred without a matching joint run.
+
+Family-union replay at 1.280 V: code=0, T=1.800052720 ns
+Shared-pulse energies [fJ]: 00=27.887685, 01/10=198.360123, 11=71.975114
+
+Reference-point refinement (not an automatic convergence proof):
+family                 base_ps       fine_ps      change_pct  codes
+ron_roff                 435.785830   435.606963   -0.0410616   0/0
+von_voff                1800.052720  1799.910475   -0.0079029   0/0
+kon_koff                 575.447312   575.374503   -0.0126541   0/0
+alphaon_alphaoff        1549.800801  1549.921902   0.00781339   0/0
+
+Elapsed 203.1 s. Results: paper_figs_nor2\comparison\full

@@ -1,0 +1,34 @@
+* VTEAM subcircuit used for the PSpice cross-check of SAFE-VTEAM (Section 2.2).
+* Biolek-type PSpice implementation of the VTEAM model (Biolek et al., 2021);
+* the default parameters below are overridden by the instance parameters
+* in magic_shared_driver_testbench.net.
+* PSpice Model Editor - Version 16.6.0
+*$
+.subckt VTEAMb_s 1 2 params:
++ alphaoff=4 alphaon=4 von=-1.5 voff=0.3 koff=0.091m kon=-216.2m
++ Roff=300k Ron=1k woff=3n won=0 wini=1n
+*resistive port
+.param xini={(wini-won)/(woff-won)}
+Ron 1 3 {Ron}
+Er 3 2 value={(Roff-Ron)*v(x)*i(Er)}
+*end of resistive port
+*state equation
+.param norm=1u
+.param koffn={norm*koff/(woff-won)}
+.param konn={norm*kon/(woff-won)}
+.func aLTb(a,b)={IF(a<b,1,0)}
+.func aGTb(a,b)={IF(a>b,1,0)}
+.func fbi1(x,p)={1-x^(2*p)}
+.func fbi2(x,p)={1-(x-1)^(2*p)}
+.func nor(v,vL,vH)={(v-(vH+vL)/2)/(vH-vL)}
+.func xGTc(v,vL,vH)={if(v<vL,0,if(v>vH,1,2/4^((nor(v,vL,vH)+1)*(nor(v,vL,vH)-0.5)^2)-1))}
+.func xLTc(v,vL,vH)={if(v<vL,1,if(v>vH,0,2*4^((nor(v,vL,vH)-1)*(nor(v,vL,vH)+0.5)^2)-1))}
+.param deltav=100m
+Gintplus  0 x value={fbi2(v(x),10)*xGTc(v(1,2),von-deltav,von)*konn*(v(1,2)/von-1)**alphaon}
+Gintminus 0 x value={fbi1(v(x),10)*xLTc(v(1,2),voff, voff+deltav)*koffn*(v(1,2)/voff-1)**alphaoff}
+Gaux 0 x value={v(x)/1G+v(x)*1*Gmin}
+Cint x 0 {norm} IC={xini}
+Raux x 0 1G
+*end of state equation
+.ends VTEAMb_s
+*$

@@ -1,0 +1,104 @@
+Resolution: fine_relband (dt_max 0.25 ps, dt_min 5e-17 s, slewFrac 0.005, tauFrac 0.025)
+
+===============================================================
+ TOLERANCE-AWARE MAGIC 1-BIT FULL ADDER
+===============================================================
+ SET preset       :  +3.000 V /  0.114800 ns  (1.00x of  0.114800 ns)
+ initialization target          : within 0.01 ohm of the corner endpoint
+ RESET programming:  -2.500 V /  0.717100 ns  (1.00x of  0.717100 ns)
+ MAGIC compute    :  +1.280 V /  6.507600 ns  (1.0000x of the  6.507600 ns
+                    primitive-level common pulse)
+ 12-cycle compute latency       : 78.091200 ns
+ preset + compute FA latency    : 78.206000 ns
+ input programming included     : OFF
+ write band / retention band    : 0.10 % / 1.00 % of the endpoint
+ current compliance             : none
+ operand disturb exposure       : 4 x 6.507600 ns = 26.030400 ns
+
+Joint-corner set : 2^8 + nominal = 257 corners
+FA verification  : 8 vectors x 257 corners = 2056 complete runs
+
+Talati latency-optimized compute schedule
+---------------------------------------------------------------
+Cycle  2 : NOR2   inputs [M1,M2]    -> M4
+Cycle  3 : NOR2   inputs [M2,M3]    -> M5
+Cycle  4 : NOR2   inputs [M3,M1]    -> M6
+Cycle  5 : NOR3   inputs [M4,M5,M6] -> M7
+Cycle  6 : NOT    inputs M1         -> M8
+Cycle  7 : NOT    inputs M2         -> M9
+Cycle  8 : NOT    inputs M3         -> M10
+Cycle  9 : NOR3   inputs [M8,M9,M10] -> M11
+Cycle 10 : NOR3   inputs [M1,M2,M3] -> M12
+Cycle 11 : NOR2   inputs [M7,M12]   -> M13
+Cycle 12 : NOR2   inputs [M11,M13]  -> M14
+Cycle 13 : NOT    inputs M14        -> M15
+
+Parallel execution: ON (6 workers)
+
+
+################################################################
+ FULL-ADDER EXHAUSTIVE JOINT-CORNER RESULT
+################################################################
+Cases evaluated              : 2056
+Functionally/state valid     : 2056 / 2056
+Failed                       : 0
+Wall-clock runtime           : 2222.59 s (37.04 min)
+
+Latency definition
+  Parallel preset            : 0.114800 ns
+  12 compute cycles          : 78.091200 ns
+  FA total (preset+compute)  : 78.206000 ns
+
+Initialization residual (preset R - corner Ron)
+  maximum over all corners   : 0.008151 ohm  (target <= 0.01 ohm)
+  at corner                  : Ron x0.85 Roff x1.30 von x1.15 voff x0.70 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70
+
+Energy over all vector/corner cases
+  Worst compute device energy: 4257.268013 fJ
+  Worst total device energy  : 18288.512121 fJ
+
+Worst-compute-energy case
+  ABCin            : 011
+  corner index     : 10
+  corner           : Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70
+  energy           : 4257.268013 fJ
+  minimum margin   : 60.6270 % of the applicable band
+
+Worst-total-energy case
+  ABCin            : 011
+  corner index     : 90
+  corner           : Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x1.15 koff x0.70 alphaon x1.15 alphaoff x0.70
+  energy           : 18288.512121 fJ
+  minimum margin   : 60.6270 % of the applicable band
+
+Minimum valid logic-margin case
+  ABCin            : 000
+  corner index     : 79
+  corner           : Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70
+  energy           : 6189.632929 fJ
+  minimum margin   : 0.7392 % of the applicable band
+
+Per-input summary
+    <strong>ABCin</strong>    <strong>CorrectCorners</strong>    <strong>TotalCorners</strong>    <strong>AvgComputeEnergy_fJ</strong>    <strong>WorstComputeEnergy_fJ</strong>    <strong>AvgTotalEnergy_fJ</strong>    <strong>WorstTotalEnergy_fJ</strong>    <strong>MinLogicMargin_pctOfBand</strong>                                          <strong>WorstEnergyCorner</strong>                                                                               <strong>MinimumMarginCorner</strong>                                     
+    <strong>_____</strong>    <strong>______________</strong>    <strong>____________</strong>    <strong>___________________</strong>    <strong>_____________________</strong>    <strong>_________________</strong>    <strong>___________________</strong>    <strong>________________________</strong>    <strong>_____________________________________________________________________________________________</strong>    <strong>_____________________________________________________________________________________________</strong>
+
+    "000"         257              257               1040.7                  2192.3                  10398                 16224                   0.73916             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70"
+    "001"         257              257               1369.1                    3526                  10727                 17557                   0.74029             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"
+    "010"         257              257               1369.1                    3526                  10727                 17557                   0.74029             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"
+    "011"         257              257               1591.1                  4257.3                  10949                 18289                   0.73916             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70"
+    "100"         257              257               1369.1                    3526                  10727                 17557                   0.74029             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"
+    "101"         257              257               1591.1                  4257.3                  10949                 18289                   0.73916             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70"
+    "110"         257              257               1591.1                  4257.3                  10949                 18289                   0.73916             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70"
+    "111"         257              257               1463.1                  3907.7                  10821                 17939                   0.74029             "Ron x0.85 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"    "Ron x1.15 Roff x0.70 von x0.85 voff x1.30 kon x0.85 koff x0.70 alphaon x0.85 alphaoff x0.70"
+
+
+Trace case selected for plotting
+  ABCin  = 000
+  Corner = Ron x1.15 Roff x0.70 von x1.15 voff x1.30 kon x0.85 koff x0.70 alphaon x1.15 alphaoff x0.70
+
+Saved:
+  full_adder_cases_fine_relband.csv
+  full_adder_vectors_fine_relband.csv
+  full_adder_results_fine_relband.mat
+  full_adder_summary_fine_relband.txt
+  full_adder_summary_fine_relband.pdf

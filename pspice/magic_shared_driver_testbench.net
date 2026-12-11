@@ -1,0 +1,58 @@
+* SAFE-VTEAM | PSpice cross-check testbench (Section 2.2, Fig. 1)
+*
+* Shared-driver write of a single device. Two VTEAM devices sit in parallel
+* behind the same two 2-ohm switches: one is switched (SET branch: M24 from
+* Roff to Ron; RESET branch: M25 from Ron to Roff), the other is already at
+* the target state and draws current without switching (M22 at Ron, M26 at
+* Roff). Amplitudes: parameters Vset and Vreset.
+* Exported traces: V(M24:1,M24:2)/I(M24:1) for SET, V(M25:1,M25:2)/I(M25:1)
+* for RESET (paper/set_sweep.csv and paper/reset_sweep.csv).
+*
+* source GGG
+X_S24    N622965 0 N622887 N622891 SCHEMATIC1_S24 
+V_V41         N622891 0 {Vset}
+X_M22         N622887 N622539 VTEAMB_S PARAMS: ALPHAOFF=4 ALPHAON=4 VON=1.5
++  VOFF=-0.3 KOFF=0.091 KON=-216.2 ROFF=300K RON=1K WOFF=3N WON=0 WINI=0
+V_V37         N622627 0  
++PULSE 0V 3V 0 0 0 1n 100n
+V_V40         N622965 0  
++PULSE 0V 3V 0 0 0 1n 100n
+X_S22    N622627 0 N622539 0 SCHEMATIC1_S22 
+X_M24         N622887 N622539 VTEAMB_S PARAMS: ALPHAOFF=4 ALPHAON=4 VON=1.5
++  VOFF=-0.3 KOFF=0.091 KON=-216.2 ROFF=300K RON=1K WOFF=3N WON=0 WINI=3N
+X_M25         N643793 N643633 VTEAMB_S PARAMS: ALPHAOFF=4 ALPHAON=4 VON=1.5
++  VOFF=-0.3 KOFF=0.091 KON=-216.2 ROFF=300K RON=1K WOFF=3N WON=0 WINI=0
+X_M26         N643793 N643633 VTEAMB_S PARAMS: ALPHAOFF=4 ALPHAON=4 VON=1.5
++  VOFF=-0.3 KOFF=0.091 KON=-216.2 ROFF=300K RON=1K WOFF=3N WON=0 WINI=3N
+V_V42         N643717 0  
++PULSE 0V 3V 0 0 0 1n 100n
+V_V43         N643871 0  
++PULSE 0V 3V 0 0 0 1n 100n
+X_S25    N643717 0 N643633 0 SCHEMATIC1_S25 
+V_V44         N643797 0 {Vreset}
+X_S26    N643871 0 N643793 N643797 SCHEMATIC1_S26 
+.PARAM  b0=-2 a0=-2 cin=-2 b1=2 a1=2 b2=-2 a2=-2 b3=2 a3=2 vreset=-2.0 vset=2.4
+
+.subckt SCHEMATIC1_S24 1 2 3 4  
+S_S24         3 4 1 2 _S24
+RS_S24         1 2 1G
+.MODEL         _S24 VSWITCH Roff=1e12 Ron=2.0 Voff=0.0V Von=1.0V
+.ends SCHEMATIC1_S24
+
+.subckt SCHEMATIC1_S22 1 2 3 4  
+S_S22         3 4 1 2 _S22
+RS_S22         1 2 1G
+.MODEL         _S22 VSWITCH Roff=1e12 Ron=2.0 Voff=0.0V Von=1.0V
+.ends SCHEMATIC1_S22
+
+.subckt SCHEMATIC1_S25 1 2 3 4  
+S_S25         3 4 1 2 _S25
+RS_S25         1 2 1G
+.MODEL         _S25 VSWITCH Roff=1e12 Ron=2.0 Voff=0.0V Von=1.0V
+.ends SCHEMATIC1_S25
+
+.subckt SCHEMATIC1_S26 1 2 3 4  
+S_S26         3 4 1 2 _S26
+RS_S26         1 2 1G
+.MODEL         _S26 VSWITCH Roff=1e12 Ron=2.0 Voff=0.0V Von=1.0V
+.ends SCHEMATIC1_S26

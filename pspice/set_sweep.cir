@@ -1,0 +1,10 @@
+* SAFE-VTEAM | PSpice cross-check, SET branch (Fig. 1, open markers)
+* Run with OrCAD PSpice 16.6 or later. Export V(M24:1,M24:2)/I(M24:1)
+* to reproduce paper/set_sweep.csv.
+.LIB "vteam_b.lib"
+.TRAN 0 200p 0 0.1p SKIPBP
+.STEP PARAM Vset LIST 2.4 3.0 4.0
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*))
+.INC "magic_shared_driver_testbench.net"
+.END

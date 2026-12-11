@@ -1,0 +1,10 @@
+* SAFE-VTEAM | PSpice cross-check, RESET branch (Fig. 1, open markers)
+* Run with OrCAD PSpice 16.6 or later. Export V(M25:1,M25:2)/I(M25:1)
+* to reproduce paper/reset_sweep.csv.
+.LIB "vteam_b.lib"
+.TRAN 0 200p 0 0.1p SKIPBP
+.STEP PARAM Vreset LIST -2.0 -2.5 -3.5
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*))
+.INC "magic_shared_driver_testbench.net"
+.END
